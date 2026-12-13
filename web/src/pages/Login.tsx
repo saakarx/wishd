@@ -55,19 +55,22 @@ export default function Login() {
         <p className="sub" style={{ margin: '14px auto 0', maxWidth: 420 }}>Save products from any store into boards, with photos, prices and links.</p>
       </div>
       <div className="glass stack" style={{ padding: 24, alignItems: 'center', marginTop: 16 }}>
-        <GoogleLogin
-          theme="filled_black"
-          shape="pill"
-          size="large"
-          text="continue_with"
-          width="300"
-          onSuccess={(c) => {
-            setErr(null);
-            if (!c.credential) return setErr("Google didn't return a sign-in token.");
-            signInWithGoogle(c.credential).catch((e) => setErr(errMsg(e)));
-          }}
-          onError={() => setErr('Google sign-in failed. Please try again.')}
-        />
+        {/* color-scheme:light makes Google's iframe transparent (otherwise it paints a white box on our dark page) */}
+        <div className="gbtn">
+          <GoogleLogin
+            theme="outline"
+            shape="pill"
+            size="large"
+            text="continue_with"
+            width="300"
+            onSuccess={(c) => {
+              setErr(null);
+              if (!c.credential) return setErr("Google didn't return a sign-in token.");
+              signInWithGoogle(c.credential).catch((e) => setErr(errMsg(e)));
+            }}
+            onError={() => setErr('Google sign-in failed. Allow pop-ups for this site and try again.')}
+          />
+        </div>
         {APPLE_ID && APPLE_REDIRECT && (
           <button className="btn glassy" style={{ width: 300 }} disabled={busy} onClick={apple}> Continue with Apple</button>
         )}
