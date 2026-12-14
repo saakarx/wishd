@@ -43,13 +43,13 @@ export default function BoardPage() {
   return (
     <>
       <div className="pagehead">
-        <Link to="/" className="btn glassy sm" aria-label="Back to boards">←</Link>
-        <div className="grow">
+        <Link to="/" className="btn glassy sm back" aria-label="Back to boards">←</Link>
+        <div className="grow titlebox">
           <h1>{b ? `${b.emoji ? b.emoji + ' ' : ''}${b.name}` : '…'}</h1>
           {b && <p className="small sub">{b.item_count} items · {totals(b.totals)}</p>}
         </div>
-        <button className="btn glassy" onClick={() => setShare((v) => !v)}>Share</button>
-        <Link className="btn" to={`/add?board=${id}`}>+ Add item</Link>
+        <div className="acts"><button className="btn glassy sm" onClick={() => setShare((v) => !v)}>Share</button>
+        <Link className="btn sm" to={`/add?board=${id}`}>+ Add item</Link></div>
       </div>
 
       {share && b && (

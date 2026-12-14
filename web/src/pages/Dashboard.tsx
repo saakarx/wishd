@@ -35,8 +35,8 @@ export default function Dashboard() {
   return (
     <>
       <form className="glass paste" onSubmit={(e) => { e.preventDefault(); if (link.trim()) nav(`/add?url=${encodeURIComponent(link.trim())}`); }}>
-        <input className="input grow" type="url" inputMode="url" placeholder="Paste a product link — we'll fetch the photo, name and price" aria-label="Product link" value={link} onChange={(e) => setLink(e.target.value)} />
-        <button className="btn" disabled={!link.trim()}>Fetch</button>
+        <input className="input grow" type="url" inputMode="url" placeholder="Paste a product link" aria-label="Product link" value={link} onChange={(e) => setLink(e.target.value)} />
+        <button className="btn" disabled={!link.trim()}>Fetch details</button>
       </form>
 
       <div className="pagehead" style={{ marginTop: 32 }}>

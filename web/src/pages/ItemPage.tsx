@@ -36,7 +36,7 @@ export default function ItemPage() {
           {it.description && <p>{it.description}</p>}
           {it.notes && <div className="glass" style={{ padding: 16 }}><p className="cap sub">Notes</p><p style={{ whiteSpace: 'pre-wrap' }}>{it.notes}</p></div>}
           <p className="small sub">Priority: {it.priority === 'must' ? 'Must have' : it.priority === 'want' ? 'Want' : 'Maybe'}</p>
-          <div className="row wrapx">
+          <div className="row wrapx actions">
             {it.url && <a className="btn" href={it.url} target="_blank" rel="noopener noreferrer nofollow">Open in store ↗</a>}
             <button className="btn glassy" disabled={bought.isPending} onClick={() => bought.mutate({ id, bought: !done }, { onError: (e) => setErr(errMsg(e)) })}>{done ? 'Move back to wishlist' : 'Mark as bought'}</button>
             <Link className="btn glassy" to={`/add?item=${id}`}>Edit</Link>

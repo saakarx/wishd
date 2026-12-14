@@ -163,7 +163,7 @@ export default function ItemForm() {
       </div>
 
       {err && <p className="small danger" role="alert">{err}</p>}
-      <button className="btn" disabled={create.isPending || patch.isPending || uploading > 0}>{itemId ? 'Save changes' : 'Save to wishlist'}</button>
+      <div className="savebar"><button className="btn" style={{ width: '100%' }} disabled={create.isPending || patch.isPending || uploading > 0}>{itemId ? 'Save changes' : 'Save to wishlist'}</button></div>
     </form>
   );
 }
